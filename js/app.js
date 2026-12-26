@@ -80,7 +80,10 @@ function openZoom(name, picture, topSrc) {
     return node;
   };
   const large = topSrc
-    ? el("img", { class: "zoom__img", src: topSrc, alt: "", width: "720", height: "720", onerror: () => large.replaceWith(copy()) })
+    ? el("img", {
+      class: "zoom__img is-loading", src: topSrc, alt: name, width: "720", height: "720",
+      onload: () => large.classList.remove("is-loading"), onerror: () => large.replaceWith(copy()),
+    })
     : copy();
   $("zoomTitle").textContent = name;
   $("zoomPicture").replaceChildren(large);

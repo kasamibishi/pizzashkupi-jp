@@ -167,7 +167,7 @@ ul { list-style: none; }
 .header__call { width: 100%; margin-top: var(--space-4); }
 .header__map { width: 100%; margin-top: var(--space-3); border-color: var(--logo-ink); }
 .header__map:hover { background: var(--wash); }
-.header__note { margin-top: var(--space-2); text-align: center; font-weight: 700; }
+.header__note { margin-top: var(--space-3); text-align: center; font-weight: 700; }
 
 /* Pizza list: laid out like their posts, name left, pizza on its board right */
 .menu { padding-top: var(--space-8); min-height: 50vh; }
@@ -377,6 +377,7 @@ ul { list-style: none; }
 }
 .zoom::backdrop { background: var(--backdrop); }
 .zoom__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
+.zoom__img.is-loading { border-radius: 50%; background: var(--surface-muted); color: transparent; }
 .zoom h2 { margin-block: var(--space-4); font-size: var(--text-xl); color: var(--accent); -webkit-text-stroke: 0.5px currentColor; }
 .zoom .btn { border-radius: var(--radius-sm); }
 
