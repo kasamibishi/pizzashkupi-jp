@@ -41,7 +41,6 @@
   --radius-sheet: 24px;
 
   --tap-min: 44px;
-  --thumb: 112px;
   --wheel: 264px;
   --measure: 560px;
   --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -175,20 +174,15 @@ ul { list-style: none; }
 .category + .category { margin-top: var(--space-8); }
 .category > h2 { font-size: var(--text-2xl); color: var(--accent); }
 .item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--thumb);
-  align-items: center;
-  gap: var(--space-3) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
   padding-block: var(--space-6);
+  text-align: center;
 }
 .item + .item { border-top: 1px solid var(--border); }
-.item__img {
-  width: var(--thumb);
-  height: var(--thumb);
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 68% 50%;
-}
+.item__zoom { order: -1; }
+.item__img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; }
 .item h3 { font-size: var(--text-xl); color: var(--accent); }
 /* Poiret One ships one hairline weight; a slight stroke keeps it readable on a phone. */
 .item h3, .category > h2, .sheet__head h2, .spin__name { -webkit-text-stroke: 0.5px currentColor; }
@@ -359,19 +353,20 @@ ul { list-style: none; }
 /* Enlarged picture */
 .item__zoom {
   display: block;
+  width: 100%;
   padding: 0;
   border: 0;
-  border-radius: 50%;
+  border-radius: var(--radius-lg);
   background: none;
   cursor: zoom-in;
   touch-action: manipulation;
   transition: transform var(--dur-ui) var(--ease-ui);
 }
-.item__zoom:hover { transform: scale(1.03); }
+.item__zoom:hover { transform: scale(1.02); }
 .item__zoom:active { transform: scale(0.98); }
 .item__zoom .item__img { display: block; }
 .zoom {
-  width: min(360px, calc(100% - var(--space-8)));
+  width: min(440px, calc(100% - var(--space-8)));
   padding: var(--space-4);
   border: 0;
   border-radius: var(--radius-sheet);
@@ -381,7 +376,7 @@ ul { list-style: none; }
   overflow: visible;
 }
 .zoom::backdrop { background: var(--backdrop); }
-.zoom__img { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 68% 50%; }
+.zoom__img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .zoom h2 { margin-block: var(--space-4); font-size: var(--text-xl); color: var(--accent); -webkit-text-stroke: 0.5px currentColor; }
 .zoom .btn { border-radius: var(--radius-sm); }
 
@@ -398,7 +393,7 @@ ul { list-style: none; }
 }
 /* Landscape phones: the enlarged picture shrinks so the close button stays on screen. */
 @media (max-height: 520px) {
-  .zoom { width: min(360px, calc(100dvh - 176px)); overflow: auto; }
+  .zoom { width: min(440px, calc(100dvh - 176px)); overflow: auto; }
 }
 
 /* Waiter view */

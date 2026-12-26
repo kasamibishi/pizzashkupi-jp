@@ -8,8 +8,10 @@ export function fly(source, origin, target) {
   if (reducedMotion() || !source.animate) return;
   // Always the pizza, starting at the centre of "origin" (the button, if the picture has scrolled away).
   const box = origin.getBoundingClientRect();
-  const size = source.getBoundingClientRect().width;
-  const from = { left: box.left + (box.width - size) / 2, top: box.top + (box.height - size) / 2, width: size, height: size };
+  const shown = source.getBoundingClientRect();
+  const width = Math.min(shown.width, 192);
+  const height = shown.height * (width / shown.width);
+  const from = { left: box.left + (box.width - width) / 2, top: box.top + (box.height - height) / 2, width, height };
   const to = target.getBoundingClientRect();
   const ghost = source.cloneNode(true);
   ghost.classList.add("ghost");

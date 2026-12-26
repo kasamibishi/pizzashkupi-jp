@@ -23,18 +23,18 @@
       "id": "pizza",
       "name": { "sq": "Pizzat", "mk": "Пици", "en": "Pizzas" },
       "items": [
-        { "id": "margarita", "toppings": [], "name": { "sq": "Margarita", "mk": "Маргарита", "en": "Margherita" }, "prices": { "S": 120, "M": 170 } },
-        { "id": "proshute", "toppings": ["ham"], "name": { "sq": "Proshutë", "mk": "Шунка", "en": "Ham" }, "prices": { "S": 150, "M": 230 } },
-        { "id": "suxhuk", "toppings": ["suxhuk"], "name": { "sq": "Suxhuk", "mk": "Суџук", "en": "Sujuk" }, "prices": { "S": 140, "M": 220 } },
-        { "id": "tuna", "toppings": ["tuna"], "name": { "sq": "Tuna", "mk": "Туна", "en": "Tuna" }, "prices": { "S": 140, "M": 220 } },
-        { "id": "kerpudha", "toppings": ["mushroom"], "name": { "sq": "Kërpudha", "mk": "Печурки", "en": "Mushroom" }, "prices": { "S": 130, "M": 210 } },
-        { "id": "kapricioza", "toppings": ["ham","mushroom"], "name": { "sq": "Kapriçioza", "mk": "Капричоза", "en": "Capricciosa" }, "prices": { "S": 160, "M": 250 } },
-        { "id": "vegetariana", "toppings": ["tomato","pepper","mushroom"], "name": { "sq": "Vegetariana", "mk": "Вегетаријана", "en": "Vegetarian" }, "prices": { "S": 180, "M": 280 } },
-        { "id": "proshute-tuna", "toppings": ["ham","tuna"], "name": { "sq": "Proshutë dhe Tuna", "mk": "Шунка и туна", "en": "Ham and tuna" }, "prices": { "S": 160, "M": 250 } },
-        { "id": "proshute-suxhuk", "toppings": ["ham","suxhuk"], "name": { "sq": "Proshutë dhe Suxhuk", "mk": "Шунка и суџук", "en": "Ham and sujuk" }, "prices": { "S": 160, "M": 250 } },
-        { "id": "tuna-suxhuk-kerpudha", "toppings": ["tuna","suxhuk","mushroom"], "name": { "sq": "Tuna, Suxhuk dhe Kërpudha", "mk": "Туна, суџук и печурки", "en": "Tuna, sujuk and mushroom" }, "prices": { "S": 160, "M": 250 } },
-        { "id": "proshute-suxhuk-tuna", "toppings": ["ham","suxhuk","tuna"], "name": { "sq": "Proshutë, Suxhuk dhe Tuna", "mk": "Шунка, суџук и туна", "en": "Ham, sujuk and tuna" }, "prices": { "S": 170, "M": 270 } },
-        { "id": "shtepise", "toppings": ["egg","ham","tuna","mushroom","suxhuk"], "name": { "sq": "E shtëpisë", "mk": "Домашна", "en": "House pizza" }, "prices": { "S": 200, "M": 300 } }
+        { "id": "margarita", "image": "assets/pizzas/margarita.webp", "topImage": "assets/pizzas/top/margarita.webp?v=2", "toppings": [], "name": { "sq": "Margarita", "mk": "Маргарита", "en": "Margherita" }, "prices": { "S": 120, "M": 170 } },
+        { "id": "proshute", "image": "assets/pizzas/proshute.webp", "topImage": "assets/pizzas/top/proshute.webp?v=2", "toppings": ["ham"], "name": { "sq": "Proshutë", "mk": "Шунка", "en": "Ham" }, "prices": { "S": 150, "M": 230 } },
+        { "id": "suxhuk", "image": "assets/pizzas/suxhuk.webp", "topImage": "assets/pizzas/top/suxhuk.webp?v=2", "toppings": ["suxhuk"], "name": { "sq": "Suxhuk", "mk": "Суџук", "en": "Sujuk" }, "prices": { "S": 140, "M": 220 } },
+        { "id": "tuna", "image": "assets/pizzas/tuna.webp", "topImage": "assets/pizzas/top/tuna.webp?v=2", "toppings": ["tuna"], "name": { "sq": "Tuna", "mk": "Туна", "en": "Tuna" }, "prices": { "S": 140, "M": 220 } },
+        { "id": "kerpudha", "image": "assets/pizzas/kerpudha.webp", "topImage": "assets/pizzas/top/kerpudha.webp?v=2", "toppings": ["mushroom"], "name": { "sq": "Kërpudha", "mk": "Печурки", "en": "Mushroom" }, "prices": { "S": 130, "M": 210 } },
+        { "id": "kapricioza", "image": "assets/pizzas/kapricioza.webp", "topImage": "assets/pizzas/top/kapricioza.webp?v=2", "toppings": ["ham","mushroom"], "name": { "sq": "Kapriçioza", "mk": "Капричоза", "en": "Capricciosa" }, "prices": { "S": 160, "M": 250 } },
+        { "id": "vegetariana", "image": "assets/pizzas/vegetariana.webp", "topImage": "assets/pizzas/top/vegetariana.webp?v=2", "toppings": ["tomato","pepper","mushroom"], "name": { "sq": "Vegetariana", "mk": "Вегетаријана", "en": "Vegetarian" }, "prices": { "S": 180, "M": 280 } },
+        { "id": "proshute-tuna", "image": "assets/pizzas/proshute-tuna.webp", "topImage": "assets/pizzas/top/proshute-tuna.webp?v=2", "toppings": ["ham","tuna"], "name": { "sq": "Proshutë dhe Tuna", "mk": "Шунка и туна", "en": "Ham and tuna" }, "prices": { "S": 160, "M": 250 } },
+        { "id": "proshute-suxhuk", "image": "assets/pizzas/proshute-suxhuk.webp", "topImage": "assets/pizzas/top/proshute-suxhuk.webp?v=2", "toppings": ["ham","suxhuk"], "name": { "sq": "Proshutë dhe Suxhuk", "mk": "Шунка и суџук", "en": "Ham and sujuk" }, "prices": { "S": 160, "M": 250 } },
+        { "id": "tuna-suxhuk-kerpudha", "image": "assets/pizzas/tuna-suxhuk-kerpudha.webp", "topImage": "assets/pizzas/top/tuna-suxhuk-kerpudha.webp?v=2", "toppings": ["tuna","suxhuk","mushroom"], "name": { "sq": "Tuna, Suxhuk dhe Kërpudha", "mk": "Туна, суџук и печурки", "en": "Tuna, sujuk and mushroom" }, "prices": { "S": 160, "M": 250 } },
+        { "id": "proshute-suxhuk-tuna", "image": "assets/pizzas/proshute-suxhuk-tuna.webp", "topImage": "assets/pizzas/top/proshute-suxhuk-tuna.webp?v=2", "toppings": ["ham","suxhuk","tuna"], "name": { "sq": "Proshutë, Suxhuk dhe Tuna", "mk": "Шунка, суџук и туна", "en": "Ham, sujuk and tuna" }, "prices": { "S": 170, "M": 270 } },
+        { "id": "shtepise", "image": "assets/pizzas/shtepise.webp", "topImage": "assets/pizzas/top/shtepise.webp?v=2", "toppings": ["egg","ham","tuna","mushroom","suxhuk"], "name": { "sq": "E shtëpisë", "mk": "Домашна", "en": "House pizza" }, "prices": { "S": 200, "M": 300 } }
       ]
     }
   ],

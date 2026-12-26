@@ -72,9 +72,16 @@ function priceButton(item, size) {
   );
 }
 
-function openZoom(name, picture) {
-  const large = picture.cloneNode(true);
-  large.setAttribute("class", "zoom__img");
+// Shows the view from above; without one (or if it fails to load), the menu picture itself.
+function openZoom(name, picture, topSrc) {
+  const copy = () => {
+    const node = picture.cloneNode(true);
+    node.setAttribute("class", "zoom__img");
+    return node;
+  };
+  const large = topSrc
+    ? el("img", { class: "zoom__img", src: topSrc, alt: "", width: "720", height: "720", onerror: () => large.replaceWith(copy()) })
+    : copy();
   $("zoomTitle").textContent = name;
   $("zoomPicture").replaceChildren(large);
   $("zoom").querySelector("[data-close]").textContent = t("close");
@@ -87,10 +94,13 @@ function row(item) {
   const body = el("div", { class: "item__text" }, el("h3", { text: name }));
   // Outside Albanian, keep the name the kitchen uses visible too.
   if (name !== item.name.sq) body.append(el("p", { class: "item__alt", lang: "sq", text: item.name.sq }));
-  const picture = item.image
-    ? el("img", { class: "item__img", src: item.image, alt: "", width: "112", height: "112", loading: "lazy" })
+  let picture = item.image
+    ? el("img", {
+      class: "item__img", src: item.image, alt: "", width: "840", height: "420", loading: "lazy",
+      onerror: () => { const drawn = pizza(item.toppings, "item__img"); picture.replaceWith(drawn); picture = drawn; },
+    })
     : pizza(item.toppings, "item__img");
-  const zoom = el("button", { type: "button", class: "item__zoom", "aria-label": t("enlarge", { name }), onclick: () => openZoom(name, picture) }, picture);
+  const zoom = el("button", { type: "button", class: "item__zoom", "aria-label": t("enlarge", { name }), onclick: () => openZoom(name, picture, item.topImage) }, picture);
   return el("li", { class: "item" },
     body,
     zoom,
