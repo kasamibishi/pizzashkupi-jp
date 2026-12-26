@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F48D2E">
+  <meta name="description" content="Menuja e Pizza Shkupi - Jahja Pasha: pizza, çmime dhe telefoni për porosi.">
+  <title>Pizza Shkupi - Menuja</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Oswald:wght@700&family=Nunito+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="header">
+   <div class="header__inner">
+    <div class="langs" id="langs" role="group" aria-label="Gjuha"></div>
+    <h1 class="logo">
+      <span class="visually-hidden">Pizza Shkupi Jahja Pasha</span>
+      <svg viewBox="0 0 240 174" aria-hidden="true">
+        <g transform="translate(120 36)" fill="none" stroke="currentColor" stroke-linecap="round">
+          <circle r="33" stroke-width="3.5"/>
+          <circle r="26" stroke-width="2"/>
+          <path d="M0-26V26M-22.5-13 22.5 13M22.5-13-22.5 13" stroke-width="2.5"/>
+          <g stroke-width="2">
+            <circle cx="9" cy="-15" r="3"/><circle cx="17" cy="0" r="2.5"/><circle cx="9" cy="15" r="3.5"/>
+            <circle cx="-9" cy="15" r="2.5"/><circle cx="-17" cy="0" r="3"/><circle cx="-9" cy="-15" r="2.5"/>
+          </g>
+        </g>
+        <text class="logo__name" x="120" y="138" text-anchor="middle" textLength="204" lengthAdjust="spacingAndGlyphs">SHKUPI</text>
+        <text class="logo__sub" x="120" y="166" text-anchor="middle" textLength="172" lengthAdjust="spacingAndGlyphs">- JAHJA PASHA -</text>
+      </svg>
+    </h1>
+    <dl class="hours" id="hours"></dl>
+    <a class="btn btn--primary header__call" href="tel:+38970945985">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.900.7 2.800a2 2 0 0 1-.5 2.100L8.1 9.900a16 16 0 0 0 6 6l1.3-1.300a2 2 0 0 1 2.100-.4c.9.300 1.800.6 2.800.7a2 2 0 0 1 1.7 2z"/></svg>
+      <span id="callText">Telefono 070 945 985</span>
+    </a>
+    <p class="header__note" id="deliveryNote">Dërgesa falas</p>
+   </div>
+  </header>
+
+  <main class="menu" id="menu" aria-busy="true">
+    <div class="skeleton" id="skeleton" aria-hidden="true">
+      <div class="skeleton__row"></div>
+      <div class="skeleton__row"></div>
+      <div class="skeleton__row"></div>
+      <div class="skeleton__row"></div>
+    </div>
+  </main>
+
+  <noscript><p class="notice">Menuja ka nevojë për JavaScript. Telefono 070 945 985.</p></noscript>
+
+  <footer class="footer">
+    <nav class="footer__social" id="social" aria-label="Social"></nav>
+    <a class="watermark" href="https://kasiodigital.com" target="_blank" rel="noopener">Made by Kasio Digital</a>
+  </footer>
+
+  <div class="bar" id="bar" hidden>
+    <button class="btn btn--outline" type="button" id="openSpin">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+      <span id="openSpinText"></span>
+    </button>
+    <button class="btn btn--primary bar__picks" type="button" id="openPicks">
+      <span id="openPicksText"></span>
+      <span class="bar__total" id="openPicksTotal"></span>
+    </button>
+  </div>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <dialog class="sheet" id="picksSheet" aria-labelledby="picksTitle">
+    <div class="sheet__head">
+      <h2 id="picksTitle"></h2>
+      <button class="btn btn--ghost" type="button" data-close></button>
+    </div>
+    <div id="picksBody"></div>
+  </dialog>
+
+  <dialog class="sheet" id="spinSheet" aria-labelledby="spinTitle">
+    <div class="sheet__head">
+      <h2 id="spinTitle"></h2>
+      <button class="btn btn--ghost" type="button" data-close></button>
+    </div>
+    <div class="wheel">
+      <svg class="wheel__pointer" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30 4 4h24z"/></svg>
+      <svg class="wheel__disc" id="wheel" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+    </div>
+    <p class="spin__name" id="spinName"></p>
+    <p class="visually-hidden" id="spinAnnounce" role="status"></p>
+    <div class="spin__actions" id="spinActions"></div>
+    <button class="btn btn--primary btn--block" type="button" id="spinButton"></button>
+  </dialog>
+
+  <dialog class="waiter" id="waiter" aria-labelledby="waiterTitle" lang="sq">
+    <h2 id="waiterTitle"></h2>
+    <ul class="waiter__list" id="waiterList"></ul>
+    <p class="waiter__total" id="waiterTotal"></p>
+    <button class="btn btn--primary btn--block" type="button" data-close></button>
+  </dialog>
+</body>
+</html>
