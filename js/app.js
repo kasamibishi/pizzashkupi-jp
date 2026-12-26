@@ -3,6 +3,8 @@ import { LANGS, SIZES, state, init, onChange, t, pick, money, setLang, qtyOf, se
 import { initPicks } from "./picks.js";
 import { initSpinner } from "./spinner.js";
 import { pizza } from "./pizza.js";
+import { fly, countTo, growFrom } from "./motion.js";
+import { wireDialog } from "./picks.js";
 
 const $ = (id) => document.getElementById(id);
 const menu = $("menu");
@@ -38,6 +40,8 @@ function renderHeader() {
   $("callText").textContent = t("call", { phone: business.phoneDisplay });
   $("callText").closest("a").href = `tel:${business.phoneLink}`;
   $("deliveryNote").textContent = t("freeDelivery");
+  $("mapText").textContent = pick(business.address);
+  $("mapLink").href = business.maps;
 }
 
 function buildLangs() {
@@ -52,12 +56,30 @@ function buildLangs() {
 }
 
 /* Pizza list */
+// Adds the pick and sends the pizza to the bar, from the picture if it is on screen, else from the button.
+function addFromMenu(event, item, size) {
+  addPick(item, size);
+  const button = event.currentTarget;
+  const picture = button.closest(".item").querySelector(".item__img");
+  fly(picture, picture.getBoundingClientRect().top >= 0 ? picture : button, $("openPicks"));
+}
+
 function priceButton(item, size) {
-  return el("button", { type: "button", class: "btn btn--outline price", "data-id": item.id, "data-size": size, onclick: () => addPick(item, size) },
+  return el("button", { type: "button", class: "btn btn--outline price", "data-id": item.id, "data-size": size, onclick: (event) => addFromMenu(event, item, size) },
     el("span", { class: "price__size", text: size }),
     el("span", { class: "price__value", text: money(item.prices[size]) }),
     el("span", { class: "price__count", hidden: "" }),
   );
+}
+
+function openZoom(name, picture) {
+  const large = picture.cloneNode(true);
+  large.setAttribute("class", "zoom__img");
+  $("zoomTitle").textContent = name;
+  $("zoomPicture").replaceChildren(large);
+  $("zoom").querySelector("[data-close]").textContent = t("close");
+  $("zoom").showModal();
+  growFrom(large, picture.getBoundingClientRect());
 }
 
 function row(item) {
@@ -68,9 +90,10 @@ function row(item) {
   const picture = item.image
     ? el("img", { class: "item__img", src: item.image, alt: "", width: "112", height: "112", loading: "lazy" })
     : pizza(item.toppings, "item__img");
+  const zoom = el("button", { type: "button", class: "item__zoom", "aria-label": t("enlarge", { name }), onclick: () => openZoom(name, picture) }, picture);
   return el("li", { class: "item" },
     body,
-    picture,
+    zoom,
     el("div", { class: "item__prices" },
       ...SIZES.filter((s) => item.prices[s] != null).map((s) => priceButton(item, s))));
 }
@@ -106,7 +129,7 @@ function renderChrome() {
   const n = count();
   $("openSpinText").textContent = t("surprise");
   $("openPicksText").textContent = n ? `${t("picks")} (${n})` : t("picks");
-  $("openPicksTotal").textContent = n ? money(total()) : "";
+  countTo($("openPicksTotal"), total(), (value) => (value ? money(value) : ""));
   const { instagram, facebook } = state.data.business;
   $("social").replaceChildren(...[["Instagram", instagram], ["Facebook", facebook]]
     .filter(([, url]) => url)
@@ -150,6 +173,7 @@ async function load() {
       buildLangs();
       onChange(render);
       initPicks();
+      wireDialog($("zoom"));
       initSpinner(addPick);
     }
     renderedLang = undefined;

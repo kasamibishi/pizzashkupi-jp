@@ -8,7 +8,7 @@ export function wireDialog(dialog) {
   dialog.addEventListener("click", (event) => {
     // A click on the backdrop targets the dialog itself, outside its box.
     const box = dialog.getBoundingClientRect();
-    const outside = event.target === dialog && (event.clientY < box.top || event.clientX < box.left || event.clientX > box.right);
+    const outside = event.target === dialog && (event.clientY < box.top || event.clientX < box.left || event.clientX > box.right || event.clientY > box.bottom);
     if (outside || event.target.closest("[data-close]")) dialog.close();
   });
 }

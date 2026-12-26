@@ -4,6 +4,12 @@
     "subname": "Jahja Pasha",
     "phoneDisplay": "070 945 985",
     "phoneLink": "+38970945985",
+    "maps": "https://maps.app.goo.gl/tjP6M6A7yERfAJZp7",
+    "address": {
+      "sq": "Qendra tregtare Çairçanka, Shkup",
+      "mk": "Трговски центар Чаирчанка, Скопје",
+      "en": "Shopping Center Čairčanka, Skopje"
+    },
     "instagram": "https://www.instagram.com/pizza_shkupi_jahjapasha/",
     "facebook": "https://facebook.com/PIZZASHKUPI1",
     "hours": [
@@ -59,6 +65,7 @@
       "spinAgain": "Rrotullo përsëri",
       "spinHint": "Le të vendosë rrota.",
       "addSize": "Shto {size}, {price}",
+      "enlarge": "Zmadho: {name}",
       "emptyMenu": "Menuja nuk është gati ende. Na telefono për të porositur."
     },
     "mk": {
@@ -87,6 +94,7 @@
       "spinAgain": "Заврти повторно",
       "spinHint": "Нека одлучи тркалото.",
       "addSize": "Додај {size}, {price}",
+      "enlarge": "Зголеми: {name}",
       "emptyMenu": "Менито сè уште не е готово. Јавете се за нарачка."
     },
     "en": {
@@ -115,6 +123,7 @@
       "spinAgain": "Spin again",
       "spinHint": "Let the wheel decide.",
       "addSize": "Add {size}, {price}",
+      "enlarge": "Enlarge: {name}",
       "emptyMenu": "The menu is not ready yet. Call us to order."
     }
   }

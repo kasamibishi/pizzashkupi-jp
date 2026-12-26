@@ -39,6 +39,10 @@
       <span id="callText">Telefono 070 945 985</span>
     </a>
     <p class="header__note" id="deliveryNote">Dërgesa falas</p>
+    <a class="btn btn--outline header__map" id="mapLink" href="https://maps.app.goo.gl/tjP6M6A7yERfAJZp7" target="_blank" rel="noopener">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      <span id="mapText">Qendra tregtare Çairçanka, Shkup</span>
+    </a>
    </div>
   </header>
 
@@ -85,13 +89,19 @@
       <button class="btn btn--ghost" type="button" data-close></button>
     </div>
     <div class="wheel">
-      <svg class="wheel__pointer" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30 4 4h24z"/></svg>
+      <svg class="wheel__pointer" id="pointer" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30 4 4h24z"/></svg>
       <svg class="wheel__disc" id="wheel" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
     </div>
     <p class="spin__name" id="spinName"></p>
     <p class="visually-hidden" id="spinAnnounce" role="status"></p>
     <div class="spin__actions" id="spinActions"></div>
     <button class="btn btn--primary btn--block" type="button" id="spinButton"></button>
+  </dialog>
+
+  <dialog class="zoom" id="zoom" aria-labelledby="zoomTitle">
+    <div id="zoomPicture"></div>
+    <h2 id="zoomTitle"></h2>
+    <button class="btn btn--outline btn--block" type="button" data-close></button>
   </dialog>
 
   <dialog class="waiter" id="waiter" aria-labelledby="waiterTitle" lang="sq">

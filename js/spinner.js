@@ -2,6 +2,7 @@
 import { SIZES, state, onChange, t, pick, money, qtyOf, el } from "./store.js";
 import { wireDialog } from "./picks.js";
 import { wheel } from "./pizza.js";
+import { reducedMotion } from "./motion.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -25,7 +26,20 @@ function setRotation(value) {
 
 const underPointer = () => items[Math.floor((((-rotation % 360) + 360) % 360) / (360 / items.length))];
 
+// Dims every slice but the winner's.
+function highlight() {
+  const index = winner ? items.indexOf(winner) : -1;
+  $("wheel").querySelectorAll(".slice").forEach((slice, i) => slice.classList.toggle("is-dimmed", index >= 0 && i !== index));
+}
+
+// The pointer flicks, and Android phones buzz, each time a slice edge passes.
+function click() {
+  $("pointer").animate?.([{ transform: "rotate(-20deg)" }, { transform: "rotate(0deg)" }], { duration: 90, easing: "ease-out" });
+  navigator.vibrate?.(6);
+}
+
 function renderResult() {
+  highlight();
   const name = $("spinName");
   name.textContent = winner ? pick(winner.name) : t("spinHint");
   name.classList.toggle("is-result", Boolean(winner));
@@ -62,7 +76,7 @@ function spin() {
   const from = rotation % 360;
   // Bring the middle of the chosen slice under the pointer, after four turns.
   const offset = (((-(index + 0.5) * step - from) % 360) + 360) % 360;
-  const to = from + 4 * 360 + offset;
+  const to = from + 3 * 360 + offset;
 
   const finish = () => {
     stop();
@@ -70,20 +84,27 @@ function spin() {
     winner = items[index];
     renderResult();
     $("spinAnnounce").textContent = pick(winner.name);
+    if (reducedMotion()) return;
+    $("spinName").animate?.([{ transform: "scale(0.9)" }, { transform: "scale(1.08)" }, { transform: "scale(1)" }], { duration: 280, easing: "ease-out" });
+    navigator.vibrate?.(40);
   };
 
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+  if (reducedMotion()) return finish();
 
   spinning = true;
   winner = null;
   $("spinButton").disabled = true;
   $("spinActions").replaceChildren();
   $("spinName").classList.remove("is-result");
+  highlight();
+  let slice = Math.floor(rotation / step);
   const duration = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dur-spin")) || 1400;
   const start = performance.now();
   const tick = (now) => {
     const progress = Math.min(1, Math.max(0, (now - start) / duration));
-    setRotation(from + (to - from) * (1 - (1 - progress) ** 3));
+    setRotation(from + (to - from) * (1 - (1 - progress) ** 4));
+    const passed = Math.floor(rotation / step);
+    if (passed !== slice) { slice = passed; click(); }
     $("spinName").textContent = pick(underPointer().name);
     if (progress < 1) frame = requestAnimationFrame(tick);
     else finish();

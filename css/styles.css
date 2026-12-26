@@ -166,6 +166,8 @@ ul { list-style: none; }
 }
 .hours dd { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .header__call { width: 100%; margin-top: var(--space-4); }
+.header__map { width: 100%; margin-top: var(--space-3); border-color: var(--logo-ink); }
+.header__map:hover { background: var(--wash); }
 .header__note { margin-top: var(--space-2); text-align: center; font-weight: 700; }
 
 /* Pizza list: laid out like their posts, name left, pizza on its board right */
@@ -347,6 +349,57 @@ ul { list-style: none; }
 .spin__name.is-result { color: var(--accent); }
 .spin__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); }
 .spin__actions .btn { flex: 1 1 136px; }
+
+/* Feedback animations */
+.ghost { position: fixed; z-index: 2; margin: 0; pointer-events: none; }
+.wheel__pointer { transform-origin: 50% 0; }
+.slice { transition: opacity var(--dur-ui) var(--ease-ui); }
+.slice.is-dimmed { opacity: 0.32; }
+
+/* Enlarged picture */
+.item__zoom {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: zoom-in;
+  touch-action: manipulation;
+  transition: transform var(--dur-ui) var(--ease-ui);
+}
+.item__zoom:hover { transform: scale(1.03); }
+.item__zoom:active { transform: scale(0.98); }
+.item__zoom .item__img { display: block; }
+.zoom {
+  width: min(360px, calc(100% - var(--space-8)));
+  padding: var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sheet);
+  background: var(--surface);
+  color: var(--text-primary);
+  text-align: center;
+  overflow: visible;
+}
+.zoom::backdrop { background: var(--backdrop); }
+.zoom__img { display: block; width: 100%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 68% 50%; }
+.zoom h2 { margin-block: var(--space-4); font-size: var(--text-xl); color: var(--accent); -webkit-text-stroke: 0.5px currentColor; }
+.zoom .btn { border-radius: var(--radius-sm); }
+
+/* Short screens: logo beside the language switch, so the first pizza is visible without scrolling. */
+@media (max-height: 700px) {
+  .header__inner { display: grid; grid-template-columns: auto 1fr; }
+  .header__inner > * { grid-column: 1 / -1; }
+  .header__inner > .logo { grid-area: 1 / 1; margin-top: 0; }
+  .header__inner > .langs { grid-area: 1 / 2; align-self: start; justify-self: end; }
+  .logo svg { width: 120px; }
+  .hours { margin-top: var(--space-2); }
+  .menu { padding-top: var(--space-4); }
+  .item { padding-block: var(--space-4); }
+}
+/* Landscape phones: the enlarged picture shrinks so the close button stays on screen. */
+@media (max-height: 520px) {
+  .zoom { width: min(360px, calc(100dvh - 176px)); overflow: auto; }
+}
 
 /* Waiter view */
 .waiter {

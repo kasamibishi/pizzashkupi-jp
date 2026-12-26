@@ -90,7 +90,7 @@ export function wheel(svg, items) {
     if (list.length) {
       parts.push(topping(list[0], polar(mid, 66), mid, 0.8), topping(list[1 % list.length], polar(mid, 42), mid, 0.65));
     }
-    return parts;
+    return [shape("g", { class: "slice" }, ...parts)];
   });
   svg.replaceChildren(
     ...slices,
